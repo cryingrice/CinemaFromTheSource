@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "bootstrap";
+
+body {
+    background: #f5f7fa;
+    color: #263238;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+#root {
+    background: #fff;
+    text-align: left;
+}
+
+header {
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+    header h1 {
+        margin: 0.5rem 0;
+        color: #245c4a;
+        font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+main.container {
+    width: 100%;
+    max-width: 900px;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+main h2 {
+    margin-bottom: 1.25rem;
+    color: #245c4a;
+}
+
+main p {
+    margin-bottom: 1rem;
+}
+
+main ul {
+    padding: 0;
+    list-style: none;
+}
+
+main li {
+    margin-bottom: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: #f8faf9;
+    border: 1px solid #e1e9e5;
+    border-radius: 0.5rem;
+}
+
+main a {
+    color: #216b50;
+    text-decoration: none;
+}
+
+    main a:hover {
+        color: #154b38;
+        text-decoration: underline;
+    }
+
+main li > a {
+    display: block;
+}
+
+main li small {
+    color: #66736d;
+}
+
+footer {
+    color: #66736d;
+    background: #f8faf9;
+}
+
+@media (max-width: 600px) {
+    header,
+    footer {
+        padding-inline: 1rem;
+    }
+
+    main.container {
+        padding: 1.5rem 1rem;
+    }
+}
