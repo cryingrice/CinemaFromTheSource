@@ -37,47 +37,79 @@ export default function MovieDetails() {
         loadMovie()
         }, [id])
 
-        if (loading ) return <main className="container py-4"><p>Loading...</p></main>
-        if (error || !movie) {
-            return (
-                <main className="container py-4">
+        if (loading) return <main className="page"><p>Loading...</p></main>
+    if (error || !movie) {
+        return (
+            <main className="page">
                 <p>Movie not found</p>
                 {error && <p>Error: {error}</p>}
-                <Link to="/">Back to Home</Link>
-                </main>
-            )
-        }
+                <Link to="/" className="back-link">Back to Home</Link>
+            </main>
+        )
+    }
 
+    const releaseDate = movie.releaseDate
+        ? new Date(movie.releaseDate).toLocaleDateString(undefined, {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+        })
+        : null
+
+    const runtime =
+        movie.runtime != null
+            ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`
+            : null
     return (
-        <main className="container py-4">
-            <h2>{movie.title}</h2>
-             {movie.synopsis && <p>{movie.synopsis}</p>}
-             <p>
-                Average critic rating:{" "}
-                {movie.averageCriticRating == null
-                    ? "N/A"
-                    : `${movie.averageCriticRating.toFixed(1)} / 5`}
-                {" · "}{movie.criticReviewCount} review(s)
-            </p>
+        <main className="page movie-details">
+            <div className="movie-details__header">
+                <h2>{movie.title}</h2>
+                <p className="movie-meta">
+                    {releaseDate && <span>{releaseDate}</span>}
+                    {releaseDate && runtime && <span aria-hidden="true"> · </span>}
+                    {runtime && <span>{runtime}</span>}
+                </p>
+            </div>
+            <div className={movie.posterUrl ? "movie-details__layout" : "movie-details__layout movie-details__layout--no-poster"}>
+                {movie.posterUrl && (
+                    <img
+                        className="movie-details__poster"
+                        src={movie.posterUrl}
+                        alt={`Poster for ${movie.title}`}
+                    />
+                )}
+                <div className="movie-details__content">
+                    {movie.synopsis && <p>{movie.synopsis}</p>}
+                    <p className="movie-details__rating">
+                        Average critic rating: {" "}
+                        {movie.averageCriticRating == null
+                            ? "N/A"
+                            : `${movie.averageCriticRating.toFixed(1)} / 5`}
+                        {" · "}{movie.criticReviewCount} review(s)
+                    </p>
 
-            {movie.reviews.length === 0 ? (
-        <p>No published critic reviews yet.</p>
-      ) : (
-        <ul>
-          {movie.reviews.map((review) => (
-            <li key={review.id}>
-              <strong>{review.rating}/5</strong> — {review.comment}
-              <br />
-              <small>
-                by {review.creatorName} on{" "}
-                {new Date(review.createdAtUtc).toLocaleDateString()}
-              </small>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <Link to="/">Back to Home</Link>
+                    <section className="movie-details__reviews">
+                        <h3>Critic reviews</h3>
+                        {movie.reviews.length === 0 ? (
+                            <p>No published critic reviews yet.</p>
+                        ) : (
+                            <ul className="reviews-list">
+                                {movie.reviews.map((review) => (
+                                    <li className="review-card" key={review.id}>
+                                        <strong>{review.rating}/5</strong> — {review.comment}
+                                        <br />
+                                        <small>
+                                            by {review.creatorName} on{" "}
+                                            {new Date(review.createdAtUtc).toLocaleDateString()}
+                                        </small>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </section>
+                </div>
+            </div>
+            <Link to="/" className="back-link">← Back to all movies</Link>
         </main>
     )
 }

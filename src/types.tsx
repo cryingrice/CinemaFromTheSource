@@ -3,9 +3,8 @@ export interface Movie {
   id: number | string
   title: string
   synopsis: string
-  posterUrlUrl: string
+  posterUrl: string | null
   releaseDate: string | number
-  ReleaseDate: string | number
   averageCriticRating: number | null
 
 }
@@ -26,4 +25,7 @@ export interface MovieDetailsResponse {
     averageCriticRating: number | null
     criticReviewCount: number
     reviews: MovieReviewResponse[]
+    posterUrl: string | null
+    runtime: number | null
+    releaseDate: string | number
     }
