@@ -19,7 +19,7 @@ A React frontend for a movie-review app. Browse movies by critic rating or relea
 ### Prerequisites
 
 - Node.js and npm
-- The movie API running locally (see [API configuration](#api-configuration))
+- The movie API running locally
 
 ### Install and run
 
